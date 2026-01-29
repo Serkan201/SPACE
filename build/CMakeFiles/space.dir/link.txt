@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/space.dir/src/main.cpp.o -o space  -Wl,-rpath,/usr/local/lib /usr/local/lib/libglfw.3.4.dylib libglad.a -framework OpenGL
