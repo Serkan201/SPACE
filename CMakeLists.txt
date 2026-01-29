@@ -3,21 +3,22 @@ project(Space)
 
 set(CMAKE_CXX_STANDARD 17)
 
-# Find GLFW
+# find dependencies
 find_package(glfw3 3.3 REQUIRED)
-
-# Find OpenGL (comes with macOS)
 find_package(OpenGL REQUIRED)
 
-# Add GLAD source files
+# third-party libraries
 add_library(glad external/glad/src/glad.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
-# Add the main executable
+# set output directory for binaries
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+
+# add main executable
 add_executable(space src/main.cpp)
 
-# Add your project's main include directory
+# add project's main include directory
 target_include_directories(space PUBLIC include)
 
-# Link all libraries
+# link all libraries to your main executable
 target_link_libraries(space PRIVATE glfw glad OpenGL::GL)

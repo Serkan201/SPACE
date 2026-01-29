@@ -1,0 +1,10 @@
+# Build artifacts
+/build/
+/bin/
+
+# macOS files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
